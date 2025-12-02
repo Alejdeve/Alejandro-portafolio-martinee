@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AleDigitale | Perfil para MATINÉE Group</title>
+    
+    <!-- Tailwind CSS (Framework de estilos para diseño rápido y responsive) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Iconos de FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Fuentes de Google (Montserrat para títulos, Open Sans para texto) -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+
+    <style>
+        /* Personalización de fuentes */
+        h1, h2, h3, h4, .btn { font-family: 'Montserrat', sans-serif; }
+        body { font-family: 'Open Sans', sans-serif; }
+
+        /* Colores personalizados basados en la imagen de referencia pero modernizados */
+        :root {
+            --brand-red: #EF4444; /* Rojo vibrante */
+            --brand-dark: #1F2937; /* Azul oscuro/Gris */
+            --brand-light: #F3F4F6;
+        }
+
+        /* Animación suave al hacer scroll */
+        html { scroll-behavior: smooth; }
+
+        /* Efecto del círculo rojo detrás de la foto principal */
+        .hero-circle {
+            position: absolute;
+            z-index: -1;
+            top: 50%;
+            right: 0;
+            transform: translate(20%, -50%);
+            width: 500px;
+            height: 500px;
+            background-color: var(--brand-red);
+            border-radius: 50%;
+        }
+
+        /* Ajustes para móviles del círculo */
+        @media (max-width: 768px) {
+            .hero-circle {
+                width: 300px;
+                height: 300px;
+                top: 20%;
+                right: 50%;
+                transform: translate(50%, -50%);
+            }
+        }
+
+        /* Clases de utilidad para animaciones de entrada */
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .fade-in-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-white text-gray-800 antialiased overflow-x-hidden">
+
+    <!-- NAVIGATOR -->
+    <nav class="fixed w-full z-50 bg-white/90 backdrop-blur-sm shadow-sm transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center gap-2">
+                    <span class="text-2xl font-extrabold text-red-500">Ale<span class="text-gray-900">Digitale</span></span>
+                    <span class="text-xs bg-gray-900 text-white px-2 py-0.5 rounded uppercase tracking-wider">Matinée Ed.</span>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#habilidades" class="text-gray-700 hover:text-red-500 font-medium transition">Habilidades</a>
+                    <a href="#propuesta" class="text-gray-700 hover:text-red-500 font-medium transition">Propuesta de Valor</a>
+                    <a href="#portafolio" class="text-gray-700 hover:text-red-500 font-medium transition">Portafolio</a>
+                    <a href="#contacto" class="bg-red-500 text-white px-5 py-2 rounded-full font-bold hover:bg-red-600 transition shadow-lg transform hover:-translate-y-0.5">
+                        Contactar
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-gray-700 hover:text-red-500 focus:outline-none">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu Panel -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t p-4 absolute w-full shadow-lg">
+            <a href="#habilidades" class="block py-2 text-gray-700 font-medium">Habilidades</a>
+            <a href="#propuesta" class="block py-2 text-gray-700 font-medium">Propuesta de Valor</a>
+            <a href="#portafolio" class="block py-2 text-gray-700 font-medium">Portafolio</a>
+            <a href="#contacto" class="block py-2 text-red-500 font-bold">Contactar</a>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <header class="relative pt-32 pb-16 lg:pt-48 lg:pb-32 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                
+                <!-- Text Content -->
+                <div class="z-10 fade-in-up">
+                    <div class="flex items-center gap-2 mb-4">
+                        <span class="w-12 h-1 bg-red-500"></span>
+                        <span class="uppercase tracking-widest text-sm font-bold text-gray-500">Para Matinée Group</span>
+                    </div>
+                    <h1 class="text-5xl lg:text-7xl font-extrabold text-gray-900 leading-tight mb-6">
+                        Community Manager & <span class="text-red-500">Digital Analyst</span>
+                    </h1>
+                    <p class="text-xl text-gray-600 mb-8 max-w-lg leading-relaxed">
+                        Impulsando la conversión y la experiencia global. Convierto la pasión por la música y la cultura LGBTQI+ en estrategias medibles para que la comunidad de MATINÉE se mueva con nosotros.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#portafolio" class="bg-red-500 text-white px-8 py-4 rounded-full font-bold hover:bg-red-600 transition shadow-lg text-lg">
+                            Ver Estrategia
+                        </a>
+                        <a href="#propuesta" class="border-2 border-gray-300 text-gray-700 px-8 py-4 rounded-full font-bold hover:border-red-500 hover:text-red-500 transition text-lg flex items-center gap-2">
+                            <i class="fas fa-play-circle"></i> Mi Perfil
+                        </a>
+                    </div>
+                    
+                    <!-- Social Proof / Skills Icons Mini -->
+                    <div class="mt-10 flex gap-6 text-gray-400">
+                        <i class="fab fa-google text-2xl hover:text-gray-600" title="Google Analytics"></i>
+                        <i class="fab fa-meta text-2xl hover:text-gray-600" title="Meta Ads"></i>
+                        <i class="fab fa-mailchimp text-2xl hover:text-gray-600" title="Mailchimp"></i>
+                        <i class="fab fa-wordpress text-2xl hover:text-gray-600" title="WordPress"></i>
+                        <i class="fab fa-js text-2xl hover:text-gray-600" title="JavaScript"></i>
+                    </div>
+                </div>
+
+                <!-- Hero Image & Red Circle -->
+                <div class="relative z-0 flex justify-center lg:justify-end fade-in-up" style="transition-delay: 0.2s;">
+                    <!-- El círculo rojo de fondo -->
+                    <div class="hero-circle"></div>
+                    
+                    <!-- IMAGEN DEL USUARIO (Placeholder) -->
+                    <!-- Reemplaza 'src' con tu foto profesional recortada sin fondo (PNG) -->
+                    <img src="./img/Manu sin fondo.png" 
+                         alt="AleDigitale Profile" 
+                         class="relative z-10 w-full max-w-md lg:max-w-lg drop-shadow-2xl transform hover:scale-105 transition duration-500">
+                    
+                    <!-- Floating Badge -->
+                    <div class="absolute top-10 left-0 lg:left-10 bg-white p-4 rounded-xl shadow-xl z-20 animate-bounce" style="animation-duration: 3s;">
+                        <i class="fas fa-chart-line text-red-500 text-2xl mb-1"></i>
+                        <p class="font-bold text-gray-900">ROI Focus</p>
+                        <p class="text-xs text-gray-500">Optimizando presupuesto</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- SKILLS SECTION (Referencia: Sección Azul "Upcoming Events") -->
+    <section id="habilidades" class="bg-slate-900 py-20 text-white relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-end mb-12">
+                <div>
+                    <h2 class="text-3xl lg:text-4xl font-bold mb-2">Habilidades Clave</h2>
+                    <p class="text-slate-400">La fusión perfecta entre datos y creatividad.</p>
+                </div>
+                <!-- Icono decorativo -->
+                <i class="fas fa-arrow-right text-3xl text-red-500 hidden md:block"></i>
+            </div>
+
+            <!-- Cards Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                
+                <!-- Card 1: Marketing -->
+                <div class="bg-slate-800 p-8 rounded-lg hover:bg-slate-700 transition transform hover:-translate-y-2 fade-in-up">
+                    <div class="text-red-500 text-4xl mb-6"><i class="fas fa-bullhorn"></i></div>
+                    <div class="text-sm text-slate-400 uppercase tracking-wide font-semibold mb-2">Indispensable</div>
+                    <h3 class="text-xl font-bold mb-4">Marketing Digital</h3>
+                    <ul class="text-slate-300 text-sm space-y-2">
+                        <li><i class="fas fa-check text-red-500 mr-2"></i>Email Marketing (Mailchimp)</li>
+                        <li><i class="fas fa-check text-red-500 mr-2"></i>SEO & SEM</li>
+                        <li><i class="fas fa-check text-red-500 mr-2"></i>Copywriting persuasivo</li>
+                    </ul>
+                </div>
+
+                <!-- Card 2: Analítica -->
+                <div class="bg-slate-800 p-8 rounded-lg hover:bg-slate-700 transition transform hover:-translate-y-2 fade-in-up" style="transition-delay: 0.1s;">
+                    <div class="text-red-500 text-4xl mb-6"><i class="fas fa-chart-pie"></i></div>
+                    <div class="text-sm text-slate-400 uppercase tracking-wide font-semibold mb-2">Fundamental</div>
+                    <h3 class="text-xl font-bold mb-4">Gestión Analítica</h3>
+                    <ul class="text-slate-300 text-sm space-y-2">
+                        <li><i class="fas fa-check text-red-500 mr-2"></i>Google Analytics 4</li>
+                        <li><i class="fas fa-check text-red-500 mr-2"></i>Meta Business Suite</li>
+                        <li><i class="fas fa-check text-red-500 mr-2"></i>Excel Avanzado / KPIs</li>
+                    </ul>
+                </div>
+
+                <!-- Card 3: Creatividad -->
+                <div class="bg-slate-800 p-8 rounded-lg hover:bg-slate-700 transition transform hover:-translate-y-2 fade-in-up" style="transition-delay: 0.2s;">
+                    <div class="text-red-500 text-4xl mb-6"><i class="fas fa-music"></i></div>
+                    <div class="text-sm text-slate-400 uppercase tracking-wide font-semibold mb-2">El Core</div>
+                    <h3 class="text-xl font-bold mb-4">Creatividad & Vibe</h3>
+                    <ul class="text-slate-300 text-sm space-y-2">
+                        <li><i class="fas fa-check text-red-500 mr-2"></i>Contenido Dinámico</li>
+                        <li><i class="fas fa-check text-red-500 mr-2"></i>Cultura Clubbing</li>
+                        <li><i class="fas fa-check text-red-500 mr-2"></i>Engagement Comunitario</li>
+                    </ul>
+                </div>
+
+                <!-- Card 4: Tech -->
+                <div class="bg-white p-8 rounded-lg shadow-xl transform scale-105 border-4 border-red-500 fade-in-up" style="transition-delay: 0.3s;">
+                    <div class="text-gray-900 text-4xl mb-6"><i class="fas fa-code"></i></div>
+                    <div class="text-sm text-red-600 uppercase tracking-wide font-bold mb-2">Diferenciador</div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-4">Desarrollo Web</h3>
+                    <ul class="text-gray-600 text-sm space-y-2">
+                        <li><i class="fas fa-check text-red-500 mr-2"></i>HTML5 & CSS3</li>
+                        <li><i class="fas fa-check text-red-500 mr-2"></i>JavaScript / Integraciones</li>
+                        <li><i class="fas fa-check text-red-500 mr-2"></i>Gestión Técnica WordPress</li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- VALUE PROP SECTION (Referencia: Sección Blanca "About") -->
+    <section id="propuesta" class="py-20 bg-gray-50 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+                
+                <!-- Imagen/Gráfico -->
+                <div class="relative fade-in-up">
+                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Analytics Dashboard" class="rounded-lg shadow-2xl grayscale hover:grayscale-0 transition duration-500">
+                    <!-- Cuadro superpuesto -->
+                    <div class="absolute -bottom-6 -right-6 bg-red-500 text-white p-6 rounded-lg shadow-lg hidden md:block">
+                        <p class="font-bold text-2xl">800K+</p>
+                        <p class="text-sm opacity-90">Seguidores Gestionables</p>
+                    </div>
+                </div>
+
+                <!-- Texto -->
+                <div class="fade-in-up" style="transition-delay: 0.2s;">
+                    <h4 class="text-red-500 font-bold uppercase tracking-widest mb-2">Propuesta de Valor</h4>
+                    <h2 class="text-4xl font-bold text-gray-900 mb-6">Más que un Community Manager: Un Analista de Rentabilidad.</h2>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        MATINÉE Group no es solo ocio, es una empresa internacional. Mi valor no reside solo en publicar contenido, sino en la <strong>rigurosidad analítica</strong> y la visión de negocio que traigo de mi experiencia en el sector bancario.
+                    </p>
+                    
+                    <div class="space-y-4">
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 w-10 h-10 bg-red-100 rounded-full flex items-center justify-center text-red-500 mt-1">
+                                <i class="fas fa-coins"></i>
+                            </div>
+                            <div class="ml-4">
+                                <h5 class="text-lg font-bold text-gray-900">Optimización del ROI</h5>
+                                <p class="text-gray-600 text-sm">Mentalidad financiera aplicada a Meta Ads para maximizar cada euro invertido en adquisición.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 w-10 h-10 bg-red-100 rounded-full flex items-center justify-center text-red-500 mt-1">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <div class="ml-4">
+                                <h5 class="text-lg font-bold text-gray-900">Integridad de Marca</h5>
+                                <p class="text-gray-600 text-sm">Experiencia en cumplimiento normativo (AML/SARLAFT) aplicada a la gestión de reputación online.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="#contacto" class="inline-block mt-8 text-red-500 font-bold border-b-2 border-red-500 hover:text-red-700 transition">
+                        Agendar Entrevista <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- PORTFOLIO / PRICING SECTION (Referencia: Sección Roja "Pricing") -->
+    <section id="portafolio" class="py-20 bg-red-500 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in-up">
+                <h2 class="text-4xl font-bold mb-4">Portafolio Estratégico</h2>
+                <p class="text-red-100 text-lg max-w-2xl mx-auto">
+                    Ejemplos prácticos de cómo mis habilidades se traducen en resultados para MATINÉE.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                
+                <!-- Card 1: The Metrics -->
+                <div class="bg-white text-gray-800 rounded-xl p-8 hover:shadow-2xl transition duration-300 transform hover:-translate-y-2 flex flex-col fade-in-up">
+                    <div class="mb-4">
+                        <span class="bg-gray-100 text-gray-600 py-1 px-3 rounded-full text-xs font-bold uppercase">Analítica</span>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2">The Metrics</h3>
+                    <p class="text-gray-500 text-sm mb-6 flex-grow">
+                        Dashboard simulado de rendimiento. KPIs de conversión, interpretación de Google Analytics y reportes financieros de campaña.
+                    </p>
+                    <div class="border-t pt-4">
+                        <a href="#" class="btn-block text-center block w-full bg-gray-900 text-white py-3 rounded-lg font-bold hover:bg-gray-700 transition">Ver Dashboard</a>
+                    </div>
+                </div>
+
+                <!-- Card 2: The Money -->
+                <div class="bg-white text-gray-800 rounded-xl p-8 hover:shadow-2xl transition duration-300 transform hover:-translate-y-2 flex flex-col border-4 border-yellow-400 relative overflow-hidden fade-in-up" style="transition-delay: 0.1s;">
+                    <div class="absolute top-0 right-0 bg-yellow-400 text-xs font-bold px-3 py-1 uppercase">Top Priority</div>
+                    <div class="mb-4">
+                        <span class="bg-gray-100 text-gray-600 py-1 px-3 rounded-full text-xs font-bold uppercase">Paid Media</span>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2">The Money</h3>
+                    <p class="text-gray-500 text-sm mb-6 flex-grow">
+                        Estudio de caso: Optimización de campaña en Meta Ads enfocada en adquisición de attendees y reducción de CPA.
+                    </p>
+                    <div class="border-t pt-4">
+                        <a href="#" class="btn-block text-center block w-full bg-red-500 text-white py-3 rounded-lg font-bold hover:bg-red-600 transition">Ver Caso</a>
+                    </div>
+                </div>
+
+                <!-- Card 3: The Vibe -->
+                <div class="bg-white text-gray-800 rounded-xl p-8 hover:shadow-2xl transition duration-300 transform hover:-translate-y-2 flex flex-col fade-in-up" style="transition-delay: 0.2s;">
+                    <div class="mb-4">
+                        <span class="bg-gray-100 text-gray-600 py-1 px-3 rounded-full text-xs font-bold uppercase">Contenido</span>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2">The Vibe</h3>
+                    <p class="text-gray-500 text-sm mb-6 flex-grow">
+                        Muestras de copywriting y vídeos cortos adaptados al tono divertido y energético de MATINÉE.
+                    </p>
+                    <div class="border-t pt-4">
+                        <a href="#" class="btn-block text-center block w-full bg-gray-900 text-white py-3 rounded-lg font-bold hover:bg-gray-700 transition">Ver Creativos</a>
+                    </div>
+                </div>
+
+                <!-- Card 4: The Loyalty -->
+                <div class="bg-white text-gray-800 rounded-xl p-8 hover:shadow-2xl transition duration-300 transform hover:-translate-y-2 flex flex-col fade-in-up" style="transition-delay: 0.3s;">
+                    <div class="mb-4">
+                        <span class="bg-gray-100 text-gray-600 py-1 px-3 rounded-full text-xs font-bold uppercase">Email MK</span>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2">The Loyalty</h3>
+                    <p class="text-gray-500 text-sm mb-6 flex-grow">
+                        Mock-up de newsletter segmentada en Mailchimp usando gestión avanzada de bases de datos.
+                    </p>
+                    <div class="border-t pt-4">
+                        <a href="#" class="btn-block text-center block w-full bg-gray-900 text-white py-3 rounded-lg font-bold hover:bg-gray-700 transition">Ver Email</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT FORM SECTION (Referencia: Footer) -->
+    <section id="contacto" class="py-20 bg-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">Let's get in touch <i class="fas fa-comment-dots text-red-500"></i></h2>
+                <p class="text-gray-600">
+                    Estoy listo para elevar la estrategia digital de MATINÉE Group. Hablemos.
+                </p>
+            </div>
+
+            <form action="#" class="bg-gray-50 p-8 rounded-2xl shadow-inner border border-gray-100">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                    <div>
+                        <label for="name" class="block text-sm font-medium text-gray-700 mb-1">Tu Nombre</label>
+                        <input type="text" id="name" placeholder="Recruiter Name" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-red-500 focus:border-transparent outline-none transition">
+                    </div>
+                    <div>
+                        <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Tu Email</label>
+                        <input type="email" id="email" placeholder="rrhh@matineegroup.com" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-red-500 focus:border-transparent outline-none transition">
+                    </div>
+                </div>
+                
+                <div class="mb-6">
+                    <label for="interest" class="block text-sm font-medium text-gray-700 mb-1">Interés</label>
+                    <select id="interest" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-red-500 focus:border-transparent outline-none transition bg-white">
+                        <option>Entrevista para Community Manager Specialist</option>
+                        <option>Consulta sobre Portafolio</option>
+                        <option>Otro</option>
+                    </select>
+                </div>
+
+                <div class="mb-6">
+                    <label for="message" class="block text-sm font-medium text-gray-700 mb-1">Mensaje</label>
+                    <textarea id="message" rows="4" placeholder="Hola, nos gustaría conocerte..." class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-red-500 focus:border-transparent outline-none transition"></textarea>
+                </div>
+
+                <button type="button" class="w-full bg-gray-900 text-white font-bold py-4 rounded-lg hover:bg-black transition transform active:scale-95 shadow-lg">
+                    ENVIAR MENSAJE
+                </button>
+            </form>
+            
+            <div class="mt-12 text-center text-gray-400 text-sm">
+                <p>&copy; 2025 AleDigitale. Diseñado específicamente para MATINÉE Group.</p>
+                <div class="mt-4 flex justify-center space-x-4">
+                    <a href="https://www.linkedin.com/in/alejomarketing/" class="hover:text-red-500 transition"><i class="fab fa-linkedin text-xl"></i></a>
+                    <a href="https://www.instagram.com/maniulgarcia?igsh=MTVpZWx3YWFqNDluMQ==" class="hover:text-red-500 transition"><i class="fab fa-instagram text-xl"></i></a>
+                    <a href="https://cv-digital-nine.vercel.app/" class="hover:text-red-500 transition"><i class="fas fa-globe text-xl"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Scripts simples para interacción -->
+    <script>
+        // 1. Mobile Menu Toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        // 2. Simple Scroll Animation Observer
+        // Esto hace que los elementos aparezcan suavemente cuando haces scroll
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target); // Solo animar una vez
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in-up').forEach(el => {
+            observer.observe(el);
+        });
+
+        // 3. Navbar background on scroll
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('shadow-md');
+                nav.classList.add('bg-white');
+                nav.classList.remove('bg-white/90');
+            } else {
+                nav.classList.remove('shadow-md');
+                nav.classList.add('bg-white/90');
+                nav.classList.remove('bg-white');
+            }
+        });
+    </script>
+</body>
+</html>
